@@ -21,6 +21,8 @@ ArtCraft и 13 бесплатных Craft-программ (EffectCraft, PhotoCr
 - Серия канала «вся история X» (сценарий → Gemini API → EffectCraft → голос → звук →
   субтитры) — скилл `history-episode` там же. Демо, на котором он проверен:
   `sandbox/history/anim/` и `sandbox/history/gemini/`.
+- Длинный тревел-ролик по своим съёмкам (ресерч и опрос со стилями → клон голоса → живопись Gemini →
+  цитаты фильма → Remotion → приёмка) — скилл `travel-longform` там же; выводы — `kb/travel-longform.md`.
 
 ## Правила
 
