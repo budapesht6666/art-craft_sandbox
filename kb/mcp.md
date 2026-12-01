@@ -29,6 +29,17 @@ EffectCraft:
 Команда `claude` на этой машине не в `PATH` у PowerShell. Полный путь:
 `%USERPROFILE%\.local\bin\claude.exe`.
 
+## Один сервер на все программы: craft-ai-mcp
+
+С лаунчером 0.20 рядом с ним лежит `%LOCALAPPDATA%\Programs\ArtCraft Launcher\craft-ai-mcp.exe`
+(`craft-ai-mcp --stdio`, версия 0.1.0). Вместо десятка серверов по 17–40 инструментов —
+четыре: `craft_list_apps` → `craft_find_tools {app, query}` → `craft_describe_tool` →
+`craft_call_tool {app, tool, arguments}`. Проверено 2026-12-01: `initialize` и `tools/list`
+отвечают, но вызовы отклоняются, пока в лаунчере не включено **Settings › AI agents › Let AI
+agents use Craft apps**. Не подключён: отдельные серверы уже работают. Смысл появится, когда
+программ станет 15+ и их инструменты начнут забивать контекст. Осторожно: `timeoutSeconds` в
+`craft_call_tool` останавливает сервер программы, несохранённое без окна пропадёт.
+
 ## Автоподключение новых программ (хук SessionStart)
 
 `setup-mcp.ps1 -Quiet` молчит, если ничего не добавил, и отрабатывает за 0,7 с. Поэтому
